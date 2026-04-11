@@ -10,13 +10,15 @@
             @keyup.enter="handleQuery"
         />
       </el-form-item>
-      <el-form-item label="分类ID" prop="categoryId">
-        <el-input
-            v-model="queryParams.categoryId"
-            placeholder="请输入分类ID"
-            clearable
-            @keyup.enter="handleQuery"
-        />
+      <el-form-item label="菜品分类" prop="categoryId">
+        <el-select style="width:200px" v-model="queryParams.categoryId" placeholder='请选择分类'>
+          <el-option
+              v-for="item in categoryList"
+              :key="item.categoryId"
+              :label="item.name"
+              :value="item.categoryId"
+          />
+        </el-select>
       </el-form-item>
       <el-form-item>
         <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
@@ -83,7 +85,7 @@
           <image-preview :src="scope.row.image" :width="50" :height="50"/>
         </template>
       </el-table-column>
-      <el-table-column label="分类ID" align="center" prop="categoryId"/>
+      <el-table-column label="菜品分类" align="center" prop="categoryName"/>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
           <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)">修改</el-button>
@@ -116,8 +118,17 @@
         <el-form-item label="图片" prop="image">
           <image-upload v-model="form.image"/>
         </el-form-item>
-        <el-form-item label="分类ID" prop="categoryId">
-          <el-input v-model="form.categoryId" placeholder="请输入分类ID"/>
+
+        <!-- 添加或修改菜品对话框 -->
+        <el-form-item label="菜品分类" prop="categoryId">
+          <el-select v-model="form.categoryId" placeholder='请选择分类'>
+            <el-option
+                v-for="item in categoryList"
+                :key="item.categoryId"
+                :label="item.name"
+                :value="item.categoryId"
+            />
+          </el-select>
         </el-form-item>
       </el-form>
       <template #footer>
@@ -178,6 +189,19 @@ const data = reactive({
 
 const {queryParams, form, rules} = toRefs(data)
 
+import {selectAllCategory} from "@/api/canteen/category.js";
+
+//分类列表数据
+const categoryList = ref([])
+
+//组件挂载完之后执行
+onMounted(() => {
+  //查询所有分类
+  selectAllCategory().then(res => {
+    //将分类列表数据赋值给变量
+    categoryList.value = res.data
+  })
+})
 //点击行 获取行
 const clickRow = (row) => {
   selectedRow.value = row; // 更新选中的行

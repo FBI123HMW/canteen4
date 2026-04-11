@@ -1,6 +1,8 @@
 package com.fast.canteen.mapper;
 
 import java.util.List;
+
+import com.fast.canteen.domain.vo.CategoryVO;
 import org.apache.ibatis.annotations.Mapper;
 import com.fast.canteen.domain.Category;
 
@@ -60,4 +62,9 @@ public interface CategoryMapper
      * @return 结果
      */
     public int deleteCategoryByCategoryIds(String[] categoryIds);
+    /**
+     * 查询所有分类
+     * @return
+     */
+    List<CategoryVO> selectAllCategory();
 }

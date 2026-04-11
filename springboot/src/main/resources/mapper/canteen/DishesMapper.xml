@@ -11,13 +11,17 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="price"    column="price"    />
         <result property="image"    column="image"    />
         <result property="categoryId"    column="category_id"    />
+        <result property="categoryName"    column="categoryName"    />
     </resultMap>
 
     <select id="selectDishesList" parameterType="Dishes" resultMap="DishesResult">
-        select dishes_id, name, description, price, image, category_id from dishes
+        select d.dishes_id, d.name, d.description, d.price, d.image, d.category_id,
+        c.name as categoryName
+        from dishes d
+        left join category c on d.category_id = c.category_id
         <where>
-            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
-            <if test="categoryId != null  and categoryId != ''"> and category_id = #{categoryId}</if>
+            <if test="name != null  and name != ''"> and d.name like concat('%', #{name}, '%')</if>
+            <if test="categoryId != null  and categoryId != ''"> and d.category_id = #{categoryId}</if>
         </where>
     </select>
 

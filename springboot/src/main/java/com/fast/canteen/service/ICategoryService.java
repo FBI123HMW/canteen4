@@ -2,6 +2,7 @@ package com.fast.canteen.service;
 
 import java.util.List;
 import com.fast.canteen.domain.Category;
+import com.fast.canteen.domain.vo.CategoryVO;
 
 /**
  * 菜品分类Service接口
@@ -66,4 +67,10 @@ public interface ICategoryService
      * @return 结果
      */
     public int deleteCategoryByCategoryId(String categoryId);
+    /**
+     * 查询所有菜品分类
+     *
+     * @return 菜品分类集合
+     */
+    List<CategoryVO> selectAllCategory();
 }

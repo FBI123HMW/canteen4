@@ -2,6 +2,7 @@ package com.fast.canteen.service.impl;
 
 import java.util.List;
 
+import com.fast.canteen.domain.vo.CategoryVO;
 import com.fast.system.general.utils.uuid.IdUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -20,8 +21,7 @@ import org.springframework.util.CollectionUtils;
  * @date 2026-04-11
  */
 @Service
-public class CategoryServiceImpl implements ICategoryService
-{
+public class CategoryServiceImpl implements ICategoryService {
     @Autowired
     private CategoryMapper categoryMapper;
 
@@ -35,8 +35,7 @@ public class CategoryServiceImpl implements ICategoryService
      * @return 菜品分类
      */
     @Override
-    public Category selectCategoryByCategoryId(String categoryId)
-    {
+    public Category selectCategoryByCategoryId(String categoryId) {
         return categoryMapper.selectCategoryByCategoryId(categoryId);
     }
 
@@ -47,8 +46,7 @@ public class CategoryServiceImpl implements ICategoryService
      * @return 菜品分类
      */
     @Override
-    public List<Category> selectCategoryList(Category category)
-    {
+    public List<Category> selectCategoryList(Category category) {
         return categoryMapper.selectCategoryList(category);
     }
 
@@ -59,8 +57,7 @@ public class CategoryServiceImpl implements ICategoryService
      * @return 结果
      */
     @Override
-    public int insertCategory(Category category)
-    {
+    public int insertCategory(Category category) {
         //生成一个UUid赋给
         category.setCategoryId(IdUtils.fastSimpleUUID());
 
@@ -74,8 +71,7 @@ public class CategoryServiceImpl implements ICategoryService
      * @return 结果
      */
     @Override
-    public int batchInsertCategory(List<Category> categorys)
-    {
+    public int batchInsertCategory(List<Category> categorys) {
         SqlSession sqlSession = sqlSessionFactory.openSession(ExecutorType.BATCH, false);
         int count = 0;
         if (!CollectionUtils.isEmpty(categorys)) {
@@ -83,18 +79,18 @@ public class CategoryServiceImpl implements ICategoryService
                 for (int i = 0; i < categorys.size(); i++) {
                     int row = categoryMapper.insertCategory(categorys.get(i));
                     // 防止内存溢出，每100次提交一次,并清除缓存
-                    boolean bool = (i >0 && i%100 == 0) || i == categorys.size() - 1;
-                    if (bool){
+                    boolean bool = (i > 0 && i % 100 == 0) || i == categorys.size() - 1;
+                    if (bool) {
                         sqlSession.commit();
                         sqlSession.clearCache();
                     }
                     count = i + 1;
                 }
-            }catch (Exception e){
+            } catch (Exception e) {
                 e.printStackTrace();
                 // 没有提交的数据可以回滚
                 sqlSession.rollback();
-            }finally {
+            } finally {
                 sqlSession.close();
                 return count;
             }
@@ -109,8 +105,7 @@ public class CategoryServiceImpl implements ICategoryService
      * @return 结果
      */
     @Override
-    public int updateCategory(Category category)
-    {
+    public int updateCategory(Category category) {
         return categoryMapper.updateCategory(category);
     }
 
@@ -121,8 +116,7 @@ public class CategoryServiceImpl implements ICategoryService
      * @return 结果
      */
     @Override
-    public int deleteCategoryByCategoryIds(String[] categoryIds)
-    {
+    public int deleteCategoryByCategoryIds(String[] categoryIds) {
         return categoryMapper.deleteCategoryByCategoryIds(categoryIds);
     }
 
@@ -133,8 +127,17 @@ public class CategoryServiceImpl implements ICategoryService
      * @return 结果
      */
     @Override
-    public int deleteCategoryByCategoryId(String categoryId)
-    {
+    public int deleteCategoryByCategoryId(String categoryId) {
         return categoryMapper.deleteCategoryByCategoryId(categoryId);
+    }
+
+    /**
+     * 查询所有菜品分类
+     *
+     * @return 菜品分类VO集合，包含分类ID和分类名称
+     */
+    @Override
+    public List<CategoryVO> selectAllCategory() {
+        return categoryMapper.selectAllCategory();
     }
 }

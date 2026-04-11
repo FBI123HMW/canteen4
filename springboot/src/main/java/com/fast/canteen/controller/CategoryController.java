@@ -108,4 +108,12 @@ public class CategoryController extends BaseController {
     public AjaxResult remove(@PathVariable String[] categoryIds) {
         return toAjax(categoryService.deleteCategoryByCategoryIds(categoryIds));
     }
+
+    /**
+     * 查询所有分类
+     */
+    @GetMapping("/selectAllCategory")
+    public AjaxResult selectAllCategory() {
+        return success(categoryService.selectAllCategory());
+    }
 }

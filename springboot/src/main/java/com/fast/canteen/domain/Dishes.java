@@ -39,5 +39,6 @@ public class Dishes extends BaseEntity
     @Excel(name = "分类ID")
     private String categoryId;
 
-
+    /** 分类名称 */
+    private String categoryName;
 }
