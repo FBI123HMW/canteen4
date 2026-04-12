@@ -46,6 +46,12 @@
                 </el-icon>
                 饭卡充值
               </el-menu-item>
+              <el-menu-item index="/index/nutrition">
+                <el-icon>
+                  <Apple/>
+                </el-icon>
+                营养建议
+              </el-menu-item>
               <el-menu-item index="/index/profile">
                 <el-icon>
                   <UserFilled/>
@@ -97,6 +103,7 @@ import {getUser} from "@/api/system/user"
 import useUserStore from "@/store/modules/user.js";
 import {ElMessageBox} from "element-plus";
 import {
+  Apple,
   Collection,
   Dish,
   DishDot, Document,
