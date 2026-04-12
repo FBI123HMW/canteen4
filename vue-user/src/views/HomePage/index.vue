@@ -52,6 +52,12 @@
                 </el-icon>
                 营养建议
               </el-menu-item>
+              <el-menu-item index="/index/feedback">
+                <el-icon>
+                  <Lightning/>
+                </el-icon>
+                意见反馈
+              </el-menu-item>
               <el-menu-item index="/index/profile">
                 <el-icon>
                   <UserFilled/>
@@ -107,7 +113,7 @@ import {
   Collection,
   Dish,
   DishDot, Document,
-  HomeFilled,
+  HomeFilled, Lightning,
   ShoppingCart,
   ShoppingCartFull,
   Star,

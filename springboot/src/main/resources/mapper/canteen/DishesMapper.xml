@@ -29,7 +29,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 select dishes_id, name, description, price, image, category_id from dishes
         where dishes_id = #{dishesId}
     </select>
-
+    <!--查询所有菜品-->
+    <select id="selectAllDishes" resultType="com.fast.canteen.domain.vo.DishesVO">
+        select dishes_id as dishesId, name
+        from dishes
+    </select>
     <insert id="insertDishes" parameterType="Dishes">
         insert into dishes
         <trim prefix="(" suffix=")" suffixOverrides=",">

@@ -108,4 +108,11 @@ public class DishesController extends BaseController {
     public AjaxResult remove(@PathVariable String[] dishesIds) {
         return toAjax(dishesService.deleteDishesByDishesIds(dishesIds));
     }
+    /**
+     * 查询所有菜品
+     */
+    @GetMapping("/selectAllDishes")
+    public AjaxResult selectAllDishes() {
+        return success(dishesService.selectAllDishes());
+    }
 }

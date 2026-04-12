@@ -1,6 +1,8 @@
 package com.fast.canteen.mapper;
 
 import java.util.List;
+
+import com.fast.canteen.domain.vo.DishesVO;
 import org.apache.ibatis.annotations.Mapper;
 import com.fast.canteen.domain.Dishes;
 
@@ -60,4 +62,9 @@ public interface DishesMapper
      * @return 结果
      */
     public int deleteDishesByDishesIds(String[] dishesIds);
+    /**
+     * 查询所有菜品
+     * @return
+     */
+    List<DishesVO> selectAllDishes();
 }

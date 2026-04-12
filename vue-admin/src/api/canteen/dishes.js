@@ -42,3 +42,10 @@ export function delDishes(dishesId) {
     method: 'delete'
   })
 }
+// 查询所有菜品
+export function selectAllDishes() {
+  return request({
+    url: '/canteen/dishes/selectAllDishes',
+    method: 'get'
+  })
+}

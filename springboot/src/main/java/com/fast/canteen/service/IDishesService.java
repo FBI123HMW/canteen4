@@ -2,6 +2,7 @@ package com.fast.canteen.service;
 
 import java.util.List;
 import com.fast.canteen.domain.Dishes;
+import com.fast.canteen.domain.vo.DishesVO;
 
 /**
  * 菜品Service接口
@@ -66,4 +67,9 @@ public interface IDishesService
      * @return 结果
      */
     public int deleteDishesByDishesId(String dishesId);
+    /**
+     * 查询所有菜品
+     * @return
+     */
+    List<DishesVO> selectAllDishes();
 }

@@ -2,6 +2,7 @@ package com.fast.canteen.service.impl;
 
 import java.util.List;
 
+import com.fast.canteen.domain.vo.DishesVO;
 import com.fast.system.general.utils.uuid.IdUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -135,5 +136,13 @@ public class DishesServiceImpl implements IDishesService
     public int deleteDishesByDishesId(String dishesId)
     {
         return dishesMapper.deleteDishesByDishesId(dishesId);
+    }
+    /**
+     * 查询所有菜品
+     * @return
+     */
+    @Override
+    public List<DishesVO> selectAllDishes() {
+        return dishesMapper.selectAllDishes();
     }
 }
