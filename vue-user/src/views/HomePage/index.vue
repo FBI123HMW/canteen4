@@ -24,9 +24,15 @@
               </el-menu-item>
               <el-menu-item index="/index/collect">
                 <el-icon>
-                  <Star/>
+                  <StarFilled/>
                 </el-icon>
                 我的收藏
+              </el-menu-item>
+              <el-menu-item index="/index/cart">
+                <el-icon>
+                  <ShoppingCartFull/>
+                </el-icon>
+                购物车
               </el-menu-item>
               <el-menu-item index="/index/profile">
                 <el-icon>
@@ -78,7 +84,7 @@ import {useRoute, useRouter} from 'vue-router'
 import {getUser} from "@/api/system/user"
 import useUserStore from "@/store/modules/user.js";
 import {ElMessageBox} from "element-plus";
-import {HomeFilled, UserFilled} from "@element-plus/icons-vue";
+import {HomeFilled, ShoppingCart, ShoppingCartFull, Star, StarFilled, UserFilled} from "@element-plus/icons-vue";
 
 const userStore = useUserStore()
 const route = useRoute()

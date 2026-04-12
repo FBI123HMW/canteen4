@@ -108,4 +108,14 @@ public class CartController extends BaseController {
     public AjaxResult remove(@PathVariable String[] cartIds) {
         return toAjax(cartService.deleteCartByCartIds(cartIds));
     }
+    /**
+     * 查询用户个人的购物车列表
+     */
+    @GetMapping("/selectMyCartList")
+    public AjaxResult selectMyCartList() {
+        Cart cart = new Cart();
+        cart.setUserId(getUserId());
+        List<Cart> list = cartService.selectCartList(cart);
+        return success(list);
+    }
 }

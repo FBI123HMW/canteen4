@@ -42,3 +42,10 @@ export function delCart(cartId) {
     method: 'delete'
   })
 }
+// 查询用户个人的购物车列表
+export function selectMyCartList() {
+  return request({
+    url: '/canteen/cart/selectMyCartList',
+    method: 'get'
+  })
+}
