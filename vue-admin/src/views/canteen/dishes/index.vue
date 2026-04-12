@@ -1,17 +1,17 @@
 <template>
   <div class="app-container">
     <!-- 顶部搜索 -->
-    <el-form :model="queryParams" ref="queryRef" :inline="true" v-show="showSearch" label-width="68px">
+    <el-form v-show="showSearch" ref="queryRef" :inline="true" :model="queryParams" label-width="68px">
       <el-form-item label="菜品名称" prop="name">
         <el-input
             v-model="queryParams.name"
-            placeholder="请输入菜品名称"
             clearable
+            placeholder="请输入菜品名称"
             @keyup.enter="handleQuery"
         />
       </el-form-item>
       <el-form-item label="菜品分类" prop="categoryId">
-        <el-select style="width:200px" v-model="queryParams.categoryId" placeholder='请选择分类'>
+        <el-select v-model="queryParams.categoryId" placeholder='请选择分类' style="width:200px">
           <el-option
               v-for="item in categoryList"
               :key="item.categoryId"
@@ -21,7 +21,7 @@
         </el-select>
       </el-form-item>
       <el-form-item>
-        <el-button type="primary" icon="Search" @click="handleQuery">搜索</el-button>
+        <el-button icon="Search" type="primary" @click="handleQuery">搜索</el-button>
         <el-button icon="Refresh" @click="resetQuery">重置</el-button>
       </el-form-item>
     </el-form>
@@ -30,38 +30,38 @@
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
         <el-button
-            type="primary"
-            plain
             icon="Plus"
+            plain
+            type="primary"
             @click="handleAdd"
         >新增
         </el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button
-            type="success"
-            plain
-            icon="Edit"
             :disabled="single"
+            icon="Edit"
+            plain
+            type="success"
             @click="handleUpdate"
         >修改
         </el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button
-            type="danger"
-            plain
-            icon="Delete"
             :disabled="multiple"
+            icon="Delete"
+            plain
+            type="danger"
             @click="handleDelete"
         >删除
         </el-button>
       </el-col>
       <el-col :span="1.5">
         <el-button
-            type="warning"
-            plain
             icon="Download"
+            plain
+            type="warning"
             @click="handleExport"
         >导出
         </el-button>
@@ -70,26 +70,26 @@
     </el-row>
 
     <!-- 表格 -->
-    <el-table @row-click="clickRow" ref="table" highlight-current-row
-              border v-loading="loading" :data="dishesList" @selection-change="handleSelectionChange">
-      <el-table-column type="selection" width="55" align="center"/>
-      <el-table-column label="序号" align="center" type="index" :index="indexMethod"/>
+    <el-table ref="table" v-loading="loading" :data="dishesList"
+              border highlight-current-row @row-click="clickRow" @selection-change="handleSelectionChange">
+      <el-table-column align="center" type="selection" width="55"/>
+      <el-table-column :index="indexMethod" align="center" label="序号" type="index"/>
       <!-- 菜品ID可删除不显示 -->
-      <el-table-column label="菜品ID" align="center" prop="dishesId"/>
+      <el-table-column align="center" label="菜品ID" prop="dishesId"/>
 
-      <el-table-column label="菜品名称" align="center" prop="name"/>
-      <el-table-column label="描述" align="center" prop="description"/>
-      <el-table-column label="价格" align="center" prop="price"/>
-      <el-table-column label="图片" align="center" prop="image" width="100">
+      <el-table-column align="center" label="菜品名称" prop="name"/>
+      <el-table-column align="center" label="描述" prop="description"/>
+      <el-table-column align="center" label="价格" prop="price"/>
+      <el-table-column align="center" label="图片" prop="image" width="100">
         <template #default="scope">
-          <image-preview :src="scope.row.image" :width="50" :height="50"/>
+          <image-preview :height="50" :src="scope.row.image" :width="50"/>
         </template>
       </el-table-column>
-      <el-table-column label="菜品分类" align="center" prop="categoryName"/>
-      <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
+      <el-table-column align="center" label="菜品分类" prop="categoryName"/>
+      <el-table-column align="center" class-name="small-padding fixed-width" label="操作">
         <template #default="scope">
-          <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)">修改</el-button>
-          <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)">删除</el-button>
+          <el-button icon="Edit" link type="primary" @click="handleUpdate(scope.row)">修改</el-button>
+          <el-button icon="Delete" link type="primary" @click="handleDelete(scope.row)">删除</el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -97,20 +97,20 @@
     <!-- 分页组件 -->
     <pagination
         v-show="total>0"
-        :total="total"
-        v-model:page="queryParams.pageNum"
         v-model:limit="queryParams.pageSize"
+        v-model:page="queryParams.pageNum"
+        :total="total"
         @pagination="getList"
     />
 
     <!-- 添加或修改菜品对话框 -->
-    <vxe-modal :title="title" v-model="open" width="500px" show-maximize showFooter resize>
+    <vxe-modal v-model="open" :title="title" resize show-maximize showFooter width="500px">
       <el-form ref="dishesRef" :model="form" :rules="rules" label-width="80px">
         <el-form-item label="菜品名称" prop="name">
           <el-input v-model="form.name" placeholder="请输入菜品名称"/>
         </el-form-item>
         <el-form-item label="描述" prop="description">
-          <el-input v-model="form.description" type="textarea" placeholder="请输入内容"/>
+          <el-input v-model="form.description" placeholder="请输入内容" type="textarea"/>
         </el-form-item>
         <el-form-item label="价格" prop="price">
           <el-input v-model="form.price" placeholder="请输入价格"/>
@@ -141,7 +141,7 @@
   </div>
 </template>
 
-<script setup name="Dishes">
+<script name="Dishes" setup>
 import {listDishes, getDishes, delDishes, addDishes, updateDishes} from "@/api/canteen/dishes"
 import {getToken} from "@/utils/auth.js";
 
