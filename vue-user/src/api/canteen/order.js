@@ -42,3 +42,11 @@ export function delOrder(orderId) {
     method: 'delete'
   })
 }
+// 查询用户个人的订单列表
+export function selectMyOrder(query) {
+  return request({
+    url: '/canteen/order/selectMyOrder',
+    method: 'get',
+    params: query
+  })
+}

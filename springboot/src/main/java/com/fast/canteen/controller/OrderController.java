@@ -108,4 +108,14 @@ public class OrderController extends BaseController {
     public AjaxResult remove(@PathVariable String[] orderIds) {
         return toAjax(orderService.deleteOrderByOrderIds(orderIds));
     }
+
+    /**
+     * 查询用户个人的订单列表
+     */
+    @GetMapping("/selectMyOrder")
+    public AjaxResult selectMyOrder(Order order) {
+        order.setUserId(getUserId());
+        List<Order> list = orderService.selectOrderList(order);
+        return success(list);
+    }
 }

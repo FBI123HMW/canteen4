@@ -100,7 +100,8 @@ const checkout = () => {
     //清除购物车中已点餐的菜品
     delCart(cartIds)
     ElMessage.success('已生成订单')
-    //跳转到订单页面 TODO
+    //跳转到订单页面
+    router.push('/index/orders')
   })
 }
 

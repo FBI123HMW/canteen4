@@ -34,6 +34,12 @@
                 </el-icon>
                 购物车
               </el-menu-item>
+              <el-menu-item index="/index/orders">
+                <el-icon>
+                  <Document/>
+                </el-icon>
+                我的订单
+              </el-menu-item>
               <el-menu-item index="/index/profile">
                 <el-icon>
                   <UserFilled/>
@@ -86,7 +92,7 @@ import useUserStore from "@/store/modules/user.js";
 import {ElMessageBox} from "element-plus";
 import {
   Dish,
-  DishDot,
+  DishDot, Document,
   HomeFilled,
   ShoppingCart,
   ShoppingCartFull,

@@ -26,7 +26,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="price"    column="price"    />
     </resultMap>
 
-    <select id="selectOrderList" parameterType="Order" resultMap="OrderResult">
+    <select id="selectOrderList" parameterType="Order" resultMap="OrderOrderOdResult">
         select o.order_id, o.total_price, o.status, o.user_id, o.create_time,
         u.user_name
         from `order` o

@@ -67,6 +67,11 @@ export const constantRoutes = [
             component: () => import('@/views/HomePage/cart'),
             hidden: true,
           },
+          {
+            path: 'orders',
+            component: () => import('@/views/HomePage/orders'),
+            hidden: true,
+          },
         ],
         hidden: true
       }
