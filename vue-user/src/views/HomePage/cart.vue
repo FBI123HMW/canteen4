@@ -80,6 +80,7 @@ import {onMounted, ref, computed} from 'vue'
 import {delCart, selectMyCartList, updateCart} from "@/api/canteen/cart.js";
 import {ElMessage, ElMessageBox} from "element-plus";
 import {useRouter} from "vue-router";
+import {addOrder} from "@/api/canteen/order.js";
 
 //基础URL
 const baseUrl = import.meta.env.VITE_APP_BASE_API
@@ -91,11 +92,16 @@ const router = useRouter()
 const checkout = () => {
   //获取选中菜品的购物车ID数组
   const cartIds = selectedItems.value.map(item => item.cartId)
-
-  console.log(cartIds, '看看选中菜品的购物车ID数组')
-
-  //TODO
-
+  const item = {
+    totalPrice: totalPrice.value,
+    orderOdList: selectedItems.value
+  }
+  addOrder(item).then(res => {
+    //清除购物车中已点餐的菜品
+    delCart(cartIds)
+    ElMessage.success('已生成订单')
+    //跳转到订单页面 TODO
+  })
 }
 
 //购物车列表数据
