@@ -120,7 +120,7 @@ const addToCart = (dishesId) => {
 }
 //菜品列表数据
 const dishesList = ref([])
-
+const route = useRoute()
 //数据总数
 const total = ref(0)
 
@@ -173,6 +173,11 @@ const loadCollectDishes = () => {
 
 //组件挂载后执行
 onMounted(() => {
+  //检查是否有分类ID参数
+  if (route.query.categoryId) {
+    query.value.categoryId = route.query.categoryId
+  }
+
   //获取菜品列表
   getDishesList()
 

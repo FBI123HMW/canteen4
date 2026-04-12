@@ -16,23 +16,46 @@
         </el-carousel-item>
       </el-carousel>
     </div>
-
+    <!-- 菜品分类 -->
+    <div class="categoryList-section">
+      <el-row :gutter="20">
+        <el-col :span="4" v-for="category in categoryList" :key="category.categoryId">
+          <div class="category-card" @click="goToCategory(category.categoryId)">
+            <img :src="baseUrl + category.image" alt="">
+            <p>{{ category.name }}</p>
+          </div>
+        </el-col>
+      </el-row>
+    </div>
   </div>
 </template>
 
 <script setup>
 import {onMounted, ref} from 'vue'
 import {listBanner} from "@/api/canteen/banner.js";
+import {listCategory} from "@/api/canteen/category.js";
+import { useRouter} from "vue-router";
 
 //基础URL
 const baseUrl = import.meta.env.VITE_APP_BASE_API
+//路由实例
+const router = useRouter()
 
+//跳转到指定分类查询
+const goToCategory = (categoryId) => {
+  router.push(`/index/menu?categoryId=${categoryId}`)
+}
+//菜品分类数据
+const categoryList = ref([])
 //轮播图数据
 const bannerList = ref([])
 
 onMounted(() => {
   listBanner().then(res => {
     bannerList.value = res.rows
+  })
+  listCategory().then(res => {
+    categoryList.value = res.rows
   })
 })
 
