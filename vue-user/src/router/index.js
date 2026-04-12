@@ -72,6 +72,11 @@ export const constantRoutes = [
             component: () => import('@/views/HomePage/orders'),
             hidden: true,
           },
+          {
+            path: 'recharge',
+            component: () => import('@/views/HomePage/recharge'),
+            hidden: true,
+          },
         ],
         hidden: true
       }

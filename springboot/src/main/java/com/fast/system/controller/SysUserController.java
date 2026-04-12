@@ -18,6 +18,7 @@ import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -212,5 +213,31 @@ public class SysUserController extends BaseController
         roleService.checkRoleDataScope(roleIds);
         userService.insertUserAuth(userId, roleIds);
         return success();
+    }
+    /**
+     * 查询当前用户的饭卡余额
+     */
+    @GetMapping("/selectMyBalance")
+    public AjaxResult selectMyBalance() {
+        BigDecimal balance = userService.selectUserById(getUserId()).getBalance();
+        return success(balance);
+    }
+    /**
+     * 饭卡充值
+     */
+    @PutMapping("/recharge/{amount}")
+    public AjaxResult recharge(@PathVariable BigDecimal amount) {
+        //查询当前用户的饭卡余额
+        BigDecimal oldBalance = userService.selectUserById(getUserId()).getBalance();
+
+        //计算充值后的余额
+        BigDecimal newBalance = oldBalance.add(amount);
+
+        //更新饭卡余额
+        SysUser user = new SysUser();
+        user.setUserId(getUserId());
+        user.setBalance(newBalance);
+
+        return toAjax(userService.updateUser(user));
     }
 }

@@ -29,6 +29,10 @@
                         <svg-icon icon-class="date" />创建日期
                         <div class="pull-right">{{ state.user.createTime }}</div>
                      </li>
+                    <li class="list-group-item">
+                      <svg-icon icon-class="money" />账户余额
+                      <div class="pull-right">{{ myBalance }}元</div>
+                    </li>
                   </ul>
                </div>
             </el-card>
@@ -58,15 +62,22 @@
 import userAvatar from "./userAvatar"
 import userInfo from "./userInfo"
 import resetPwd from "./resetPwd"
-import { getUserProfile } from "@/api/system/user"
+import {getUserProfile, selectMyBalance} from "@/api/system/user"
+
 
 const activeTab = ref("userinfo")
+//饭卡余额
+const myBalance = ref(null)
 const state = reactive({
   user: {},
   roleGroup: {},
   postGroup: {}
 })
-
+onMounted(() => {
+  selectMyBalance().then(res => {
+    myBalance.value = res.data
+  })
+})
 function getUser() {
   getUserProfile().then(response => {
     state.user = response.data

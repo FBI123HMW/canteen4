@@ -134,3 +134,17 @@ export function deptTreeSelect() {
     method: 'get'
   })
 }
+// 查询当前用户的饭卡余额
+export function selectMyBalance() {
+  return request({
+    url: '/system/user/selectMyBalance',
+    method: 'get'
+  })
+}
+// 饭卡充值
+export function recharge(amount) {
+  return request({
+    url: '/system/user/recharge/' + amount,
+    method: 'put'
+  })
+}

@@ -40,6 +40,12 @@
                 </el-icon>
                 我的订单
               </el-menu-item>
+              <el-menu-item index="/index/recharge">
+                <el-icon>
+                  <Collection/>
+                </el-icon>
+                饭卡充值
+              </el-menu-item>
               <el-menu-item index="/index/profile">
                 <el-icon>
                   <UserFilled/>
@@ -91,6 +97,7 @@ import {getUser} from "@/api/system/user"
 import useUserStore from "@/store/modules/user.js";
 import {ElMessageBox} from "element-plus";
 import {
+  Collection,
   Dish,
   DishDot, Document,
   HomeFilled,
