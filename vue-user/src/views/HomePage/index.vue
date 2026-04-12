@@ -18,7 +18,7 @@
               </el-menu-item>
               <el-menu-item index="/index/menu">
                 <el-icon>
-                  <HomeFilled/>
+                  <dish-dot/>
                 </el-icon>
                 菜单
               </el-menu-item>
@@ -84,7 +84,17 @@ import {useRoute, useRouter} from 'vue-router'
 import {getUser} from "@/api/system/user"
 import useUserStore from "@/store/modules/user.js";
 import {ElMessageBox} from "element-plus";
-import {HomeFilled, ShoppingCart, ShoppingCartFull, Star, StarFilled, UserFilled} from "@element-plus/icons-vue";
+import {
+  Dish,
+  DishDot,
+  HomeFilled,
+  ShoppingCart,
+  ShoppingCartFull,
+  Star,
+  StarFilled,
+  UserFilled
+} from "@element-plus/icons-vue";
+import Menu from "@/views/HomePage/menu.vue";
 
 const userStore = useUserStore()
 const route = useRoute()
