@@ -31,6 +31,12 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         from `order`
         where status = '已完成'
     </select>
+    <!--查询指定日期的销售金额-->
+    <select id="selectSalesAmountByDate" resultType="java.math.BigDecimal">
+        select coalesce(sum(total_price), 0)
+        from `order`
+        where date(create_time) = #{date} and status = '已完成'
+    </select>
     <select id="selectOrderList" parameterType="Order" resultMap="OrderOrderOdResult">
         select o.order_id, o.total_price, o.status, o.user_id, o.create_time,
         u.user_name

@@ -55,6 +55,30 @@
       </el-col>
     </el-row>
 
+    <el-row :gutter="20" class="mb20">
+      <el-col :span="14">
+        <el-card shadow="hover">
+          <template #header>
+            <div class="card-header">
+              <span>销售趋势</span>
+            </div>
+          </template>
+          <div ref="salesChartRef" class="chart-container"></div>
+        </el-card>
+      </el-col>
+
+      <el-col :span="10">
+        <el-card shadow="hover">
+          <template #header>
+            <div class="card-header">
+              <span>订单状态分布</span>
+            </div>
+          </template>
+          <div></div>
+        </el-card>
+      </el-col>
+    </el-row>
+
 
   </div>
 </template>
@@ -62,7 +86,11 @@
 <script setup>
 import {onMounted, ref} from 'vue'
 import {Money, ShoppingBag, User} from "@element-plus/icons-vue";
-import {selectHomeCount} from "@/api/canteen/homePage.js";
+import {selectHomeCount, selectSalesChart} from "@/api/canteen/homePage.js";
+import * as echarts from 'echarts'
+
+//图表实例
+const salesChartRef = ref()
 
 //格式化金额
 const formatAmount = (amount) => {
@@ -73,11 +101,36 @@ const formatAmount = (amount) => {
 //顶部统计数据
 const homeData = ref({})
 
+//初始化图表
+const initCharts = () => {
+  //销售趋势图
+  selectSalesChart().then(res => {
+    const salesChart = echarts.init(salesChartRef.value)
+    salesChart.setOption({
+      tooltip: {
+        trigger: 'axis'
+      },
+      xAxis: {
+        type: 'category',
+        data: res.data.weekData
+      },
+      yAxis: {
+        type: 'value'
+      },
+      series: [{
+        data: res.data.salesCount,
+        type: 'bar',
+        color: '#409EFF'
+      }]
+    })
+  })
+}
+
 onMounted(() => {
   selectHomeCount().then(res => {
     homeData.value = res.data
-    console.log(homeData.value)
   })
+  initCharts()
 })
 
 </script>
@@ -85,8 +138,8 @@ onMounted(() => {
 <style scoped>
 /* 仪表盘整体样式 - 作用域样式，只对当前组件有效 */
 .dashboard {
-  padding: 20px;                    /* 内边距20像素 */
-  background-color: #f5f7fa;        /* 浅灰色背景 */
+  padding: 20px; /* 内边距20像素 */
+  background-color: #f5f7fa; /* 浅灰色背景 */
 }
 
 /* 工具类：底部外边距20像素 */
@@ -96,24 +149,24 @@ onMounted(() => {
 
 /* 统计卡片样式 */
 .stat-card {
-  border-radius: 8px;               /* 圆角边框，8像素半径 */
+  border-radius: 8px; /* 圆角边框，8像素半径 */
 }
 
 /* 统计项布局 */
 .stat-item {
-  display: flex;                    /* 弹性布局 */
-  align-items: center;              /* 垂直居中对齐 */
+  display: flex; /* 弹性布局 */
+  align-items: center; /* 垂直居中对齐 */
 }
 
 /* 统计图标容器样式 */
 .stat-icon {
-  width: 60px;                      /* 固定宽度60像素 */
-  height: 60px;                     /* 固定高度60像素 */
-  border-radius: 8px;               /* 圆角边框，8像素半径 */
-  display: flex;                    /* 弹性布局 */
-  align-items: center;              /* 垂直居中对齐 */
-  justify-content: center;          /* 水平居中对齐 */
-  margin-right: 15px;               /* 右侧外边距15像素 */
+  width: 60px; /* 固定宽度60像素 */
+  height: 60px; /* 固定高度60像素 */
+  border-radius: 8px; /* 圆角边框，8像素半径 */
+  display: flex; /* 弹性布局 */
+  align-items: center; /* 垂直居中对齐 */
+  justify-content: center; /* 水平居中对齐 */
+  margin-right: 15px; /* 右侧外边距15像素 */
 }
 
 /* 统计信息区域 */
@@ -123,28 +176,28 @@ onMounted(() => {
 
 /* 统计数值样式 */
 .stat-value {
-  font-size: 24px;                  /* 字体大小24像素 */
-  font-weight: bold;                /* 字体加粗 */
-  margin-bottom: 5px;               /* 底部外边距5像素 */
+  font-size: 24px; /* 字体大小24像素 */
+  font-weight: bold; /* 字体加粗 */
+  margin-bottom: 5px; /* 底部外边距5像素 */
 }
 
 /* 统计标签样式 */
 .stat-label {
-  font-size: 14px;                  /* 字体大小14像素 */
-  color: #999;                      /* 浅灰色文字颜色 */
+  font-size: 14px; /* 字体大小14像素 */
+  color: #999; /* 浅灰色文字颜色 */
 }
 
 /* 卡片头部布局 */
 .card-header {
-  display: flex;                    /* 弹性布局 */
-  justify-content: space-between;   /* 两端对齐 */
-  align-items: center;              /* 垂直居中对齐 */
-  font-weight: bold;                /* 字体加粗 */
+  display: flex; /* 弹性布局 */
+  justify-content: space-between; /* 两端对齐 */
+  align-items: center; /* 垂直居中对齐 */
+  font-weight: bold; /* 字体加粗 */
 }
 
 /* 图表容器样式 */
 .chart-container {
-  width: 100%;                      /* 宽度100%填充父容器 */
-  height: 500px;                    /* 固定高度500像素 */
+  width: 100%; /* 宽度100%填充父容器 */
+  height: 500px; /* 固定高度500像素 */
 }
 </style>

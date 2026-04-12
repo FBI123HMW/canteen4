@@ -1,9 +1,12 @@
 package com.fast.canteen.service.impl;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
+
+import com.fast.canteen.domain.vo.SalasChartVO;
 import com.fast.system.general.utils.DateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -193,5 +196,37 @@ public class OrderServiceImpl implements IOrderService
     @Override
     public BigDecimal selectOrderTotalAmount() {
         return orderMapper.selectOrderTotalAmount();
+    }
+    /**
+     * 查询近一周的销售数据
+     * @return
+     */
+    @Override
+    public SalasChartVO selectWeeklySalesData() {
+        //初始化返回的视图对象
+        SalasChartVO salasChartVO = new SalasChartVO();
+        //创建最近一周的日期数组
+        String[] weekDays = new String[7];
+        BigDecimal[] salesData = new BigDecimal[7];
+        //获取当前日期作为查询的结束日期
+        LocalDate today = LocalDate.now();
+        //循环生成最近7天的数据
+        for (int i = 6; i >= 0; i--) {
+            //计算当前循环对应的日期(今天减去i天)
+            LocalDate date = today.minusDays(i);
+            //将日期格式化为"月-日"的格式
+            weekDays[6 - i] = date.format(DateTimeFormatter.ofPattern("MM-dd"));
+            //查询指定日期的销售金额
+            salesData[6 - i] = orderMapper.selectSalesAmountByDate(date.toString());
+            //如果查询结果为空(当天没有销售额), 则设置为0
+            if (salesData[6 - i] == null) {
+                salesData[6 - i] = BigDecimal.ZERO;
+            }
+        }
+
+        //将处理好的数据插入至对象中
+        salasChartVO.setWeekData(weekDays);
+        salasChartVO.setSalesCount(salesData);
+        return salasChartVO;
     }
 }

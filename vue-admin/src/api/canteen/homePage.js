@@ -7,3 +7,10 @@ export function selectHomeCount() {
         method: 'get'
     })
 }
+//查询销售趋势数据
+export function selectSalesChart() {
+    return request({
+        url: '/home/page/selectSalesChart',
+        method: 'get'
+    })
+}

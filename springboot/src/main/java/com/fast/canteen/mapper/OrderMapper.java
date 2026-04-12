@@ -92,4 +92,10 @@ public interface OrderMapper
      * @return
      */
     BigDecimal selectOrderTotalAmount();
+    /**
+     * 查询指定日期的销售金额
+     * @param date
+     * @return
+     */
+    BigDecimal selectSalesAmountByDate(String date);
 }
