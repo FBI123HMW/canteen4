@@ -1,5 +1,6 @@
 package com.fast.canteen.service.impl;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -184,5 +185,13 @@ public class OrderServiceImpl implements IOrderService
                 orderMapper.batchOrderOd(list);
             }
         }
+    }
+    /**
+     * 查询订单总金额
+     * @return
+     */
+    @Override
+    public BigDecimal selectOrderTotalAmount() {
+        return orderMapper.selectOrderTotalAmount();
     }
 }

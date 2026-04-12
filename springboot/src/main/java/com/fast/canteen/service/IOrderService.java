@@ -1,5 +1,6 @@
 package com.fast.canteen.service;
 
+import java.math.BigDecimal;
 import java.util.List;
 import com.fast.canteen.domain.Order;
 
@@ -66,4 +67,9 @@ public interface IOrderService
      * @return 结果
      */
     public int deleteOrderByOrderId(String orderId);
+    /**
+     * 查询订单总金额
+     * @return
+     */
+    BigDecimal selectOrderTotalAmount();
 }

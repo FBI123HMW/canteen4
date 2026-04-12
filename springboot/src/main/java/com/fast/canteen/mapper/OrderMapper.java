@@ -1,5 +1,6 @@
 package com.fast.canteen.mapper;
 
+import java.math.BigDecimal;
 import java.util.List;
 import org.apache.ibatis.annotations.Mapper;
 import com.fast.canteen.domain.Order;
@@ -86,4 +87,9 @@ public interface OrderMapper
      * @return 结果
      */
     public int deleteOrderOdByOrderId(String orderId);
+    /**
+     * 查询订单总金额
+     * @return
+     */
+    BigDecimal selectOrderTotalAmount();
 }
