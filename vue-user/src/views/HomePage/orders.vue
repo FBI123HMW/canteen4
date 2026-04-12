@@ -49,15 +49,15 @@
           <!-- 订单操作 -->
           <div class="order-footer">
             <el-button v-if="order.status === '待支付'" type="primary"
-                       size="small" @click="">
+                       size="small" @click="payOrder(order.orderId)">
               立即支付
             </el-button>
             <el-button v-if="order.status === '待取餐'" type="success"
-                       size="small" @click="">
+                       size="small" @click="confirm(order)">
               确认取餐
             </el-button>
             <el-button v-if="order.status === '待支付'" type="info"
-                       size="small" @click="">
+                       size="small" @click="cancelOrder(order)">
               取消订单
             </el-button>
           </div>
@@ -70,7 +70,8 @@
 
 <script setup>
 import {onMounted, ref} from 'vue'
-import {selectMyOrder} from "@/api/canteen/order.js";
+import {payment, selectMyOrder, updateOrder} from "@/api/canteen/order.js";
+import {ElMessage, ElMessageBox} from "element-plus";
 
 //标签页切换
 const handleTabChange = (tab) => {
@@ -101,13 +102,68 @@ const orderList = ref([])
 const query = ref({
   status: null
 })
-
+//确认取餐
+const confirm = (order) => {
+  ElMessageBox.confirm(
+      '确认已取餐吗?',
+      '提示',
+      {confirmButtonText: '确定', cancelButtonText: '取消', type: 'warning',}
+  )
+      .then(() => {
+        const item = {
+          orderId: order.orderId,
+          status: '已完成',
+          orderOdList: order.orderOdList
+        }
+        updateOrder(item).then(res => {
+          getList()
+          ElMessage.success('取餐成功!')
+        })
+      })
+}
+//取消订单
+const cancelOrder = (order) => {
+  ElMessageBox.confirm(
+      '确认要取消该订单吗?',
+      '提示',
+      {confirmButtonText: '确定', cancelButtonText: '取消', type: 'warning',}
+  )
+      .then(() => {
+        const item = {
+          orderId: order.orderId,
+          status: '已取消',
+          orderOdList: order.orderOdList
+        }
+        updateOrder(item).then(res => {
+          getList()
+          ElMessage.success('取消成功!')
+        })
+      })
+}
 const getList = () => {
   selectMyOrder(query.value).then(res => {
     orderList.value = res.data
   })
 }
 
+//支付订单
+const payOrder = (orderId) => {
+  ElMessageBox.confirm(
+      '确认要支付此订单吗?',
+      '提示',
+      {
+        confirmButtonText: '确定',
+        cancelButtonText: '取消',
+        type: 'warning',
+      }
+  )
+      .then(() => {
+        payment(orderId).then(res => {
+          getList()
+          ElMessage.success('支付成功!')
+        })
+      })
+}
 onMounted(() => {
   getList()
 })

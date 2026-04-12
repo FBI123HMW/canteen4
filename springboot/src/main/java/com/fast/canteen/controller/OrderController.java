@@ -1,7 +1,10 @@
 package com.fast.canteen.controller;
 
+import java.math.BigDecimal;
 import java.util.List;
 
+import com.fast.system.domain.SysUser;
+import com.fast.system.service.ISysUserService;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -35,6 +38,8 @@ public class OrderController extends BaseController {
     @Autowired
     private IOrderService orderService;
 
+    @Autowired
+    private ISysUserService userService;
     /**
      * 查询订单列表
      */
@@ -117,5 +122,36 @@ public class OrderController extends BaseController {
         order.setUserId(getUserId());
         List<Order> list = orderService.selectOrderList(order);
         return success(list);
+    }
+
+
+
+    /**
+     * 支付订单
+     */
+    @PutMapping("/payment/{orderId}")
+    public AjaxResult payment(@PathVariable String orderId) {
+        //查询用户支付前的饭卡余额
+        BigDecimal oldBalance = userService.selectUserById(getUserId()).getBalance();
+        //用户要支付的金额
+        BigDecimal totalPrice = orderService.selectOrderByOrderId(orderId).getTotalPrice();
+        //对比金额是否小于余额
+        if (oldBalance.compareTo(totalPrice) < 0) {
+            throw new RuntimeException("余额不足, 当前余额:" + oldBalance + "元,需要支付:" + totalPrice + "元");
+        }
+        //余额充足, 进行扣费
+        BigDecimal newBalance = oldBalance.subtract(totalPrice);
+        //更新用户余额
+        SysUser user = new SysUser();
+        user.setUserId(getUserId());
+        user.setBalance(newBalance);
+        userService.updateUser(user);
+        //将订单状态修改为制作中
+        Order order = orderService.selectOrderByOrderId(orderId);
+        Order updOrder = new Order();
+        updOrder.setOrderId(orderId);
+        updOrder.setStatus("制作中");
+        updOrder.setOrderOdList(order.getOrderOdList());
+        return toAjax(orderService.updateOrder(updOrder));
     }
 }

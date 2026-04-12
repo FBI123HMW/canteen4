@@ -78,7 +78,11 @@
               border v-loading="loading" :data="orderList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
       <el-table-column label="序号" align="center" type="index" :index="indexMethod" />
-      <el-table-column label="订单号" align="center" prop="orderId" />
+      <el-table-column label="订单号" align="center" prop="orderId">
+        <template #default="scope">
+          <el-link type="primary" @click="goToDetail(scope.row.orderId)">{{ scope.row.orderId }}</el-link>
+        </template>
+      </el-table-column>
       <el-table-column label="总价" align="center" prop="totalPrice" />
       <el-table-column label="状态" align="center" prop="status">
         <template #default="scope">
@@ -89,8 +93,10 @@
       <el-table-column label="下单时间" align="center" prop="createTime"/>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template #default="scope">
-          <el-button link type="primary" icon="Edit" @click="handleUpdate(scope.row)">修改</el-button>
-          <el-button link type="primary" icon="Delete" @click="handleDelete(scope.row)">删除</el-button>
+          <el-button v-if="scope.row.status === '制作中'"
+                     type="success" @click="handleComplete(scope.row)">
+            制作完成
+          </el-button>
         </template>
       </el-table-column>
     </el-table>
@@ -149,12 +155,17 @@
         </div>
       </template>
     </vxe-modal>
+    <!-- 订单详情组件 -->
+    <OrderDetail ref="orderDetail"/>
   </div>
+
 </template>
 
 <script setup name="Order">
 import { listOrder, getOrder, delOrder, addOrder, updateOrder } from "@/api/canteen/order"
 import {getToken} from "@/utils/auth.js";
+import OrderDetail from "@/views/canteen/order/OrderDetail.vue";
+import {ElMessage, ElMessageBox} from "element-plus";
 const baseURL = import.meta.env.VITE_APP_BASE_API
 
 const { proxy } = getCurrentInstance()
@@ -197,7 +208,32 @@ const data = reactive({
 })
 
 const { queryParams, form, rules } = toRefs(data)
+//制作完成
+const handleComplete = (row) => {
+  ElMessageBox.confirm(
+      '确认已经制作完成了吗?',
+      '提示',
+      {confirmButtonText: '确定', cancelButtonText: '取消', type: 'warning',}
+  )
+      .then(() => {
+        const item = {
+          orderId: row.orderId,
+          status: '待取餐',
+          orderOdList: row.orderOdList
+        }
+        updateOrder(item).then(res => {
+          getList()
+          ElMessage.success('制作完成~')
+        })
+      })
+}
+//订单详情组件实例
+const orderDetail = ref(null)
 
+//打开订单详情
+const goToDetail = (orderId) => {
+  orderDetail.value.handleOpen(orderId)
+}
 //点击行 获取行
 const clickRow = (row) => {
   selectedRow.value = row; // 更新选中的行

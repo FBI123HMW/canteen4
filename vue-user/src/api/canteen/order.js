@@ -50,3 +50,10 @@ export function selectMyOrder(query) {
     params: query
   })
 }
+// 支付订单
+export function payment(orderId) {
+  return request({
+    url: '/canteen/order/payment/' + orderId,
+    method: 'put'
+  })
+}
