@@ -60,4 +60,20 @@ public interface CartMapper
      * @return 结果
      */
     public int deleteCartByCartIds(String[] cartIds);
+
+    /**
+     * 查询当前用户的购物车中有没有该菜品
+     * @param dishesId
+     * @param userId
+     * @return
+     */
+    Boolean selectIsThereByDishesIdAndUserId(String dishesId, Long userId);
+
+    /**
+     * 根据用户ID和菜品ID查询购物车信息
+     * @param dishesId
+     * @param userId
+     * @return
+     */
+    Cart selectCartByDishesIdAndUserId(String dishesId, Long userId);
 }

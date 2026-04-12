@@ -60,10 +60,10 @@
 
               <div class="dish-footer">
                 <div class="dish-price">¥{{ dish.price }}</div>
-                <!-- TODO -->
+
                 <el-button type="primary"
                            size="small"
-                           @click=""
+                           @click="addToCart(dish.dishesId)"
                 >
                   加入购物车
                 </el-button>
@@ -96,6 +96,7 @@ import {listDishes} from "@/api/canteen/dishes.js";
 import {selectAllCategory} from "@/api/canteen/category.js";
 import {addCollect, selectCollectIdByDishesIdAndUserId, selectMyCollectDishes} from "@/api/canteen/collect.js";
 import {ElMessage} from "element-plus";
+import {addCart} from "@/api/canteen/cart.js";
 
 //基础URL
 const baseUrl = import.meta.env.VITE_APP_BASE_API
@@ -107,7 +108,16 @@ const query = ref({
   name: null,
   categoryId: null
 })
-
+//添加到购物车
+const addToCart = (dishesId) => {
+  const item = {
+    dishesId: dishesId
+  }
+  addCart(item).then(res => {
+    getDishesList()
+    ElMessage.success('成功添加至购物车')
+  })
+}
 //菜品列表数据
 const dishesList = ref([])
 

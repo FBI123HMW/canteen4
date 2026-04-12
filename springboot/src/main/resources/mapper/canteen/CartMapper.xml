@@ -41,7 +41,18 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             </if>
         </where>
     </select>
-
+    <!--查询当前用户的购物车中有没有该菜品-->
+    <select id="selectIsThereByDishesIdAndUserId" resultType="java.lang.Boolean">
+        select count(cart_id)
+        from cart
+        where dishes_id = #{dishesId} and user_id = #{userId}
+    </select>
+    <!--根据用户ID和菜品ID查询购物车信息-->
+    <select id="selectCartByDishesIdAndUserId" resultType="com.fast.canteen.domain.Cart">
+        select cart_id as cartId, quantity
+        from cart
+        where dishes_id = #{dishesId} and user_id = #{userId}
+    </select>
     <select id="selectCartByCartId" parameterType="String" resultMap="CartResult">
 select cart_id, dishes_id, quantity, user_id, create_time from cart
         where cart_id = #{cartId}

@@ -14,6 +14,8 @@ import org.apache.ibatis.session.SqlSession;
 import org.apache.ibatis.session.SqlSessionFactory;
 import org.springframework.util.CollectionUtils;
 
+import static com.fast.system.general.utils.SecurityUtils.getUserId;
+
 /**
  * 购物车Service业务层处理
  *
@@ -59,15 +61,28 @@ public class CartServiceImpl implements ICartService
      * @param cart 购物车
      * @return 结果
      */
+    /**
+     * 新增购物车
+     *
+     * @param cart 购物车
+     * @return 结果
+     */
     @Override
-    public int insertCart(Cart cart)
-    {
+    public int insertCart(Cart cart) {
         cart.setCreateTime(DateUtils.getNowDate());
-        //生成一个UUID并插入至购物车对象中
         cart.setCartId(IdUtils.fastSimpleUUID());
-        //获取到当前操作的用户的用户ID并插入至对象中
-        cart.setUserId(SecurityUtils.getUserId());
-        return cartMapper.insertCart(cart);
+        cart.setUserId(getUserId());
+        //查询当前用户的购物车中有没有该菜品
+        Boolean isThere = cartMapper.selectIsThereByDishesIdAndUserId(cart.getDishesId(), getUserId());
+        //如果购物车中有该菜品, 在原有数量上+1, 如果没有, 直接新增
+        if (isThere) {
+            //根据用户ID和菜品ID查询购物车信息
+            Cart updCart = cartMapper.selectCartByDishesIdAndUserId(cart.getDishesId(), getUserId());
+            updCart.setQuantity(updCart.getQuantity() + 1);
+            return cartMapper.updateCart(updCart);
+        } else {
+            return cartMapper.insertCart(cart);
+        }
     }
 
     /**

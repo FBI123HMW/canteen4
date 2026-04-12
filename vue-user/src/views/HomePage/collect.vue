@@ -28,10 +28,9 @@
 
               <div class="dish-footer">
                 <div class="dish-price">¥{{ dish.price }}</div>
-                <!-- TODO -->
                 <el-button type="primary"
                            size="small"
-                           @click=""
+                           @click="addToCart(dish.dishesId)"
                 >
                   加入购物车
                 </el-button>
@@ -56,6 +55,7 @@ import {onMounted, ref} from 'vue'
 import {delCollect, selectMyCollectDishes} from "@/api/canteen/collect.js";
 import {ElMessage} from "element-plus";
 import {useRouter} from "vue-router";
+import {addCart} from "@/api/canteen/cart.js";
 
 //基础URL
 const baseUrl = import.meta.env.VITE_APP_BASE_API
@@ -80,7 +80,16 @@ const getMyCollectList = () => {
     myCollectDishes.value = res.data
   })
 }
-
+//添加到购物车
+const addToCart = (dishesId) => {
+  const item = {
+    dishesId: dishesId
+  }
+  addCart(item).then(res => {
+    getMyCollectList()
+    ElMessage.success('成功添加至购物车')
+  })
+}
 onMounted(() => {
   getMyCollectList()
 })
