@@ -60,4 +60,11 @@ public interface CollectMapper
      * @return 结果
      */
     public int deleteCollectByCollectIds(String[] collectIds);
+    /**
+     * 根据菜品ID和用户ID查询收藏ID
+     * @param dishesId
+     * @param userId
+     * @return
+     */
+    String selectCollectIdByDishesIdAndUserId(String dishesId, Long userId);
 }

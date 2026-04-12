@@ -50,7 +50,10 @@
             <div style="padding: 15px">
               <div class="dish-header">
                 <h3>{{ dish.name }}</h3>
-                <!-- 收藏按钮 TODO -->
+                <!-- 收藏按钮 -->
+                <el-button :icon="isCollect(dish.dishesId) ? 'StarFilled' : 'Star'"
+                           :type="isCollect(dish.dishesId) ? 'warning' : 'info'"
+                           circle size="small" @click="handleCollect(dish.dishesId)"/>
               </div>
 
               <p class="dish-description">{{ dish.description }}</p>
@@ -81,7 +84,7 @@
         v-model:page="query.pageNum"
         v-model:limit="query.pageSize"
         @pagination="getDishesList"
-        :pageSizes="[8,16,32,48]"
+        :pageSizes="[8,16,32]"
     />
 
   </div>
@@ -91,6 +94,8 @@
 import {onMounted, ref} from 'vue'
 import {listDishes} from "@/api/canteen/dishes.js";
 import {selectAllCategory} from "@/api/canteen/category.js";
+import {addCollect, selectCollectIdByDishesIdAndUserId, selectMyCollectDishes} from "@/api/canteen/collect.js";
+import {ElMessage} from "element-plus";
 
 //基础URL
 const baseUrl = import.meta.env.VITE_APP_BASE_API
@@ -120,6 +125,42 @@ const getDishesList = () => {
 //菜品分类数据
 const categoryList = ref([])
 
+//切换收藏状态
+const handleCollect = (dishesId) => {
+  const index = collectDishes.value.indexOf(dishesId)
+  //如果已收藏, 变为未收藏; 如果未收藏, 变为已收藏
+  if (index === -1) {
+    const item = {
+      dishesId: dishesId
+    }
+    addCollect(item).then(res => {
+      collectDishes.value.push(dishesId)
+      ElMessage.success('收藏成功~')
+    })
+  } else {
+    selectCollectIdByDishesIdAndUserId(dishesId).then(res => {
+      collectDishes.value.splice(index, 1)
+      ElMessage.success('已取消收藏')
+    })
+  }
+}
+
+//判断菜品是否被收藏
+const isCollect = (dishesId) => {
+  return collectDishes.value.includes(dishesId)
+}
+
+//用户收藏的菜品ID列表
+const collectDishes = ref([])
+
+//查询用户收藏的菜品列表
+const loadCollectDishes = () => {
+  selectMyCollectDishes().then(res => {
+    //将收藏列表转换为菜品ID数组
+    collectDishes.value = res.data.map(item => item.dishesId)
+  })
+}
+
 //组件挂载后执行
 onMounted(() => {
   //获取菜品列表
@@ -130,6 +171,9 @@ onMounted(() => {
     //将分类列表数据赋值给变量
     categoryList.value = res.data
   })
+
+  //加载用户收藏列表
+  loadCollectDishes()
 })
 
 </script>

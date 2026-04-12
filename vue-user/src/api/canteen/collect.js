@@ -42,3 +42,17 @@ export function delCollect(collectId) {
     method: 'delete'
   })
 }
+// 查询当前用户的菜品收藏列表
+export function selectMyCollectDishes() {
+  return request({
+    url: '/canteen/collect/selectMyCollectDishes',
+    method: 'get'
+  })
+}
+// 根据菜品ID和用户ID查询收藏ID
+export function selectCollectIdByDishesIdAndUserId(dishesId) {
+  return request({
+    url: '/canteen/collect/selectCollectIdByDishesIdAndUserId/' + dishesId,
+    method: 'get'
+  })
+}

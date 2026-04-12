@@ -45,7 +45,12 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
 select collect_id, dishes_id, user_id, create_time from collect
         where collect_id = #{collectId}
     </select>
-
+    <!--根据菜品ID和用户ID查询收藏ID-->
+    <select id="selectCollectIdByDishesIdAndUserId" resultType="java.lang.String">
+        select collect_id
+        from collect
+        where dishes_id = #{dishesId} and user_id = #{userId}
+    </select>
     <insert id="insertCollect" parameterType="Collect">
         insert into collect
         <trim prefix="(" suffix=")" suffixOverrides=",">

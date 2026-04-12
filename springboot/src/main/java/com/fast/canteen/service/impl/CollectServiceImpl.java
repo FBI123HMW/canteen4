@@ -139,4 +139,14 @@ public class CollectServiceImpl implements ICollectService
     {
         return collectMapper.deleteCollectByCollectId(collectId);
     }
+    /**
+     * 根据菜品ID和用户ID查询收藏ID
+     * @param dishesId
+     * @param userId
+     * @return
+     */
+    @Override
+    public String selectCollectIdByDishesIdAndUserId(String dishesId, Long userId) {
+        return collectMapper.selectCollectIdByDishesIdAndUserId(dishesId, userId);
+    }
 }

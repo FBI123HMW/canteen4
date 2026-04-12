@@ -2,6 +2,7 @@ package com.fast.canteen.controller;
 
 import java.util.List;
 
+import com.fast.system.general.utils.SecurityUtils;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -107,5 +108,28 @@ public class CollectController extends BaseController {
     @DeleteMapping("/{collectIds}")
     public AjaxResult remove(@PathVariable String[] collectIds) {
         return toAjax(collectService.deleteCollectByCollectIds(collectIds));
+    }
+    /**
+     * 查询当前用户的菜品收藏列表
+     */
+    @GetMapping("/selectMyCollectDishes")
+    public AjaxResult selectMyCollectDishes() {
+        //获取当前用户的ID
+        Long userId = SecurityUtils.getUserId();
+        Collect collect = new Collect();
+        collect.setUserId(userId);
+        List<Collect> list = collectService.selectCollectList(collect);
+        return success(list);
+    }
+    /**
+     * 根据菜品ID和用户ID查询收藏ID, 并且删除该收藏信息
+     */
+    @GetMapping("/selectCollectIdByDishesIdAndUserId/{dishesId}")
+    public AjaxResult selectCollectIdByDishesIdAndUserId(@PathVariable String dishesId) {
+        //获取当前用户的ID
+        Long userId = SecurityUtils.getUserId();
+        String collectId = collectService.selectCollectIdByDishesIdAndUserId(dishesId, userId);
+        //删除该收藏
+        return toAjax(collectService.deleteCollectByCollectId(collectId));
     }
 }
