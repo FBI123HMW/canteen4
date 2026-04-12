@@ -74,7 +74,7 @@
               <span>订单状态分布</span>
             </div>
           </template>
-          <div></div>
+          <div ref="statusChartRef" class="chart-container"></div>
         </el-card>
       </el-col>
     </el-row>
@@ -86,11 +86,12 @@
 <script setup>
 import {onMounted, ref} from 'vue'
 import {Money, ShoppingBag, User} from "@element-plus/icons-vue";
-import {selectHomeCount, selectSalesChart} from "@/api/canteen/homePage.js";
+import {selectHomeCount, selectOrderStatusChart, selectSalesChart} from "@/api/canteen/homePage.js";
 import * as echarts from 'echarts'
 
 //图表实例
 const salesChartRef = ref()
+const statusChartRef = ref()
 
 //格式化金额
 const formatAmount = (amount) => {
@@ -121,6 +122,45 @@ const initCharts = () => {
         data: res.data.salesCount,
         type: 'bar',
         color: '#409EFF'
+      }]
+    })
+  })
+
+  //订单状态分布图
+  selectOrderStatusChart().then(res => {
+    const statusChart = echarts.init(statusChartRef.value)
+    statusChart.setOption({
+      tooltip: {
+        trigger: 'item'
+      },
+      legend: {
+        top: 'bottom'
+      },
+      series: [{
+        name: '订单状态',
+        type: 'pie',
+        radius: ['40%', '70%'],
+        avoidLabelOverlap: false,
+        itemStyle: {
+          borderRadius: 10,
+          borderColor: '#fff',
+          borderWidth: 2
+        },
+        label: {
+          show: false,
+          position: 'center'
+        },
+        emphasis: {
+          label: {
+            show: true,
+            fontSize: '18',
+            fontWeight: 'bold'
+          }
+        },
+        labelLine: {
+          show: false
+        },
+        data: res.data
       }]
     })
   })

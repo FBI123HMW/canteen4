@@ -3,7 +3,8 @@ package com.fast.canteen.service;
 import java.math.BigDecimal;
 import java.util.List;
 import com.fast.canteen.domain.Order;
-import com.fast.canteen.domain.vo.SalasChartVO;
+import com.fast.canteen.domain.vo.PieVO;
+import com.fast.canteen.domain.vo.SalesChartVO;
 
 /**
  * 订单Service接口
@@ -77,5 +78,11 @@ public interface IOrderService
      * 查询近一周的销售数据
      * @return
      */
-    SalasChartVO selectWeeklySalesData();
+    SalesChartVO selectWeeklySalesData();
+
+    /**
+     * 查询订单状态分布数据
+     * @return
+     */
+    List<PieVO> selectOrderStatusChart();
 }

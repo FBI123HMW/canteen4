@@ -2,7 +2,8 @@ package com.fast.canteen.controller;
 
 import com.fast.canteen.domain.Order;
 import com.fast.canteen.domain.vo.HomeCountVO;
-import com.fast.canteen.domain.vo.SalasChartVO;
+import com.fast.canteen.domain.vo.PieVO;
+import com.fast.canteen.domain.vo.SalesChartVO;
 import com.fast.canteen.service.IOrderService;
 import com.fast.system.domain.SysUser;
 import com.fast.system.general.core.controller.BaseController;
@@ -12,6 +13,8 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/home/page")
@@ -51,7 +54,15 @@ public class HomePageController extends BaseController {
      */
     @GetMapping("/selectSalesChart")
     public AjaxResult selectSalesChart() {
-        SalasChartVO salasChartVO = orderService.selectWeeklySalesData();
-        return success(salasChartVO);
+        SalesChartVO salesChartVO = orderService.selectWeeklySalesData();
+        return success(salesChartVO);
+    }
+    /**
+     * 查询订单状态分布数据
+     */
+    @GetMapping("/selectOrderStatusChart")
+    public AjaxResult selectOrderStatusChart() {
+        List<PieVO> pieList = orderService.selectOrderStatusChart();
+        return success(pieList);
     }
 }

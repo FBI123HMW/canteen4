@@ -8,7 +8,7 @@ import java.math.BigDecimal;
  * 销售趋势柱状图VO
  */
 @Data
-public class SalasChartVO {
+public class SalesChartVO {
     //星期
     private String[] weekData;
     //销售额

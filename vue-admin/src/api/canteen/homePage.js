@@ -14,3 +14,10 @@ export function selectSalesChart() {
         method: 'get'
     })
 }
+//查询订单状态分布数据
+export function selectOrderStatusChart() {
+    return request({
+        url: '/home/page/selectOrderStatusChart',
+        method: 'get'
+    })
+}

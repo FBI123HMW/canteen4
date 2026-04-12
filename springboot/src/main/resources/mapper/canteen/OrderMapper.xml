@@ -62,6 +62,12 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         from order_od
         where order_id = #{order_id}
     </select>
+    <!--查询订单状态分布数据-->
+    <select id="selectOrderStatusChart" resultType="com.fast.canteen.domain.vo.PieVO">
+        select status as name, count(order_id) as value
+        from `order`
+        group by status
+    </select>
 
     <insert id="insertOrder" parameterType="Order">
         insert into `order`

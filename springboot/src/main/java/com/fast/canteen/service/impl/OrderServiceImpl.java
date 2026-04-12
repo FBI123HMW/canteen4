@@ -6,7 +6,8 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
-import com.fast.canteen.domain.vo.SalasChartVO;
+import com.fast.canteen.domain.vo.PieVO;
+import com.fast.canteen.domain.vo.SalesChartVO;
 import com.fast.system.general.utils.DateUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -202,9 +203,9 @@ public class OrderServiceImpl implements IOrderService
      * @return
      */
     @Override
-    public SalasChartVO selectWeeklySalesData() {
+    public SalesChartVO selectWeeklySalesData() {
         //初始化返回的视图对象
-        SalasChartVO salasChartVO = new SalasChartVO();
+        SalesChartVO salesChartVO = new SalesChartVO();
         //创建最近一周的日期数组
         String[] weekDays = new String[7];
         BigDecimal[] salesData = new BigDecimal[7];
@@ -225,8 +226,16 @@ public class OrderServiceImpl implements IOrderService
         }
 
         //将处理好的数据插入至对象中
-        salasChartVO.setWeekData(weekDays);
-        salasChartVO.setSalesCount(salesData);
-        return salasChartVO;
+        salesChartVO.setWeekData(weekDays);
+        salesChartVO.setSalesCount(salesData);
+        return salesChartVO;
+    }
+    /**
+     * 查询订单状态分布数据
+     * @return
+     */
+    @Override
+    public List<PieVO> selectOrderStatusChart() {
+        return orderMapper.selectOrderStatusChart();
     }
 }

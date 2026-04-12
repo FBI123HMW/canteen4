@@ -2,6 +2,8 @@ package com.fast.canteen.mapper;
 
 import java.math.BigDecimal;
 import java.util.List;
+
+import com.fast.canteen.domain.vo.PieVO;
 import org.apache.ibatis.annotations.Mapper;
 import com.fast.canteen.domain.Order;
 import com.fast.canteen.domain.OrderOd;
@@ -98,4 +100,10 @@ public interface OrderMapper
      * @return
      */
     BigDecimal selectSalesAmountByDate(String date);
+
+    /**
+     * 查询订单状态分布数据
+     * @return
+     */
+    List<PieVO> selectOrderStatusChart();
 }
