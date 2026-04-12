@@ -22,6 +22,12 @@
                 </el-icon>
                 菜单
               </el-menu-item>
+              <el-menu-item index="/index/collect">
+                <el-icon>
+                  <Star/>
+                </el-icon>
+                我的收藏
+              </el-menu-item>
               <el-menu-item index="/index/profile">
                 <el-icon>
                   <UserFilled/>
