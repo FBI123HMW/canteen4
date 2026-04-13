@@ -7,7 +7,8 @@ export function sendMessageTOAI(data) {
   return request({
     url: '/ai/message',
     method: 'post',
-    data: data
+    data: data,
+    timeout: 30000
   })
 }
 
