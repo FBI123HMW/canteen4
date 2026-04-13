@@ -16,6 +16,7 @@
         </el-carousel-item>
       </el-carousel>
     </div>
+
     <!-- 菜品分类 -->
     <div class="categoryList-section">
       <el-row :gutter="20">
@@ -27,6 +28,35 @@
         </el-col>
       </el-row>
     </div>
+
+    <!-- 客服按钮 -->
+    <div class="chat-button" onclick="toggleChatBox()">
+      <i class="layui-icon layui-icon-chat"></i>
+    </div>
+
+    <button class="customer-service-button" @click="toggleChatWindow">客服</button>
+
+    <!-- 对话窗口 -->
+    <div v-if="showChatWindow" class="modal-content">
+      <div class="chat-header">
+        AI客服为您服务
+      </div>
+      <div id="chat-window">
+        <div v-for="(message, index) in chatMessages" :key="index" class="message-container"
+             :class="{ 'user-message': message.sender === 'user', 'ai-message': message.sender === 'ai' }">
+          <div class="message-bubble">
+            {{ message.text }}
+          </div>
+          <div v-if="message.sender === 'user'" class="user-avatar">
+            <!-- 用户头像 -->
+            <img src="@/assets/images/rice.jpeg" alt="User Avatar" />
+          </div>
+        </div>
+        <p v-if="isThinking" class="thinking-message">AI正在思考...</p>
+      </div>
+      <input type="text" v-model="userMessage" @keyup.enter="sendMessage" placeholder="输入你的消息..." />
+    </div>
+
   </div>
 </template>
 
@@ -34,26 +64,115 @@
 import {onMounted, ref} from 'vue'
 import {listBanner} from "@/api/canteen/banner.js";
 import {listCategory} from "@/api/canteen/category.js";
-import { useRouter} from "vue-router";
-
-//基础URL
-const baseUrl = import.meta.env.VITE_APP_BASE_API
+import {useRouter} from "vue-router";
+import {sendMessageTOAI} from "@/api/canteen/ai.js";
+import {addCart} from "@/api/canteen/cart.js";
+import {ElMessage} from "element-plus";
 //路由实例
 const router = useRouter()
+
+//ai常量定义
+const showChatWindow = ref(false);
+const userMessage = ref('');
+const chatMessages = ref([]);
+const isThinking = ref(false);
+const isInitialGreetingShown = ref(false);
+//ai函数定义
+const toggleChatWindow = () => {
+  // 记录切换前的状态
+  const wasClosed = !showChatWindow.value;
+
+  showChatWindow.value = !showChatWindow.value;
+
+  // 当窗口从关闭变为打开状态时
+  if (wasClosed && showChatWindow.value) {
+    // 只在初次打开时添加欢迎语
+    if (!isInitialGreetingShown.value) {
+      chatMessages.value.push({
+        sender: 'ai',
+        text: "你好，我是智能客服很高兴为你服务。"
+      });
+      isInitialGreetingShown.value = true; // 🟢 更新状态标记
+    }
+  }
+};
+
+
+//AI发送消息函数定义
+const sendRequestToServer = async (message) => {
+  try {
+    // 注意：这里需要根据实际情况配置请求库和 URL
+    // const response = await request.post('/ai/message', { message }, { timeout: 10000 });
+
+    const item = {
+      message: message
+    }
+    const res =  await  sendMessageTOAI(item);
+
+    // if (response.code == "200") {
+    chatMessages.value.push({ sender: 'ai', text: res.msg });
+    isThinking.value = false;
+    // }
+  } catch (error) {
+    console.error('请求失败:', error);
+    // 可以添加错误处理逻辑，比如显示错误消息
+  }
+};
+
+const sendMessage = () => {
+  const addMessage = userMessage.value.trim().toLowerCase();
+  if (!addMessage) return;
+
+  chatMessages.value.push({ sender: 'user', text: addMessage });
+  userMessage.value = '';
+
+  isThinking.value = true;
+
+  // 预定义的问答
+  let aiResponse = '';
+  switch (addMessage) {
+    case '你好':
+      aiResponse = '你好，请向我提问吧！';
+      break;
+    case '你是谁':
+      aiResponse = '我是智能客服。';
+      break;
+    case '你能做什么':
+      aiResponse = '我可以为你解答一些本系统的问题。';
+      break;
+    case '这是什么系统':
+      aiResponse = '这是一个食堂点餐系统。';
+      break;
+    default:
+      sendRequestToServer(addMessage);
+      return; // 不需要在这里设置 isThinking.value = false，因为服务器响应会处理它
+  }
+
+  if (aiResponse) {
+    chatMessages.value.push({ sender: 'ai', text: aiResponse });
+    isThinking.value = false;
+  }
+};
 
 //跳转到指定分类查询
 const goToCategory = (categoryId) => {
   router.push(`/index/menu?categoryId=${categoryId}`)
 }
-//菜品分类数据
-const categoryList = ref([])
+
+//基础URL
+const baseUrl = import.meta.env.VITE_APP_BASE_API
+
 //轮播图数据
 const bannerList = ref([])
+
+//菜品分类数据
+const categoryList = ref([])
 
 onMounted(() => {
   listBanner().then(res => {
     bannerList.value = res.rows
   })
+
   listCategory().then(res => {
     categoryList.value = res.rows
   })
@@ -62,6 +181,107 @@ onMounted(() => {
 </script>
 
 <style scoped>
+
+
+
+.customer-service-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background-color: #ff9800;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.modal-content {
+  z-index: 9999;
+  background-color: white;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  width: 490px;
+  height: 560px;
+  position: fixed;
+  bottom: 70px;
+  right: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.chat-header {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 10px;
+  text-align: center;
+  border-bottom: 1px solid #ccc;
+  padding-bottom: 10px;
+}
+
+#chat-window {
+  flex: 1;
+  margin-bottom: 10px;
+  border-top: 1px solid #ccc;
+  padding-top: 10px;
+  overflow-y: auto;
+}
+
+.message-container {
+  display: flex;
+  margin: 5px 0;
+}
+
+.user-message {
+  justify-content: flex-end;
+}
+
+.ai-message {
+  justify-content: flex-start;
+}
+
+.user-avatar {
+  margin-right: 10px;
+}
+
+.user-avatar img {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+}
+
+.message-bubble {
+  max-width: 70%;
+  padding: 10px;
+  border-radius: 10px;
+  background-color: #f1f0f0;
+  position: relative;
+}
+
+.user-message .message-bubble {
+  background-color: #e1ffc7;
+}
+
+.message-bubble strong {
+  font-weight: bold;
+  color: #333;
+}
+
+.thinking-message {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.modal-content input[type="text"] {
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  padding: 10px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+
 /* 首页整体容器样式 */
 .home-page {
   /* 设置最大宽度为1300px，在大屏幕上不会无限扩展 */

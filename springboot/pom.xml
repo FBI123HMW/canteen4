@@ -12,7 +12,7 @@
     <artifactId>springboot</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>fast-easy</name>
-    <description>点餐系统后台管理端</description>
+    <description>食堂点餐系统管理端</description>
 
     <properties>
         <fast.version>1.0.0</fast.version>
@@ -39,6 +39,12 @@
         <dependency>
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-web</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>com.alibaba</groupId>
+            <artifactId>fastjson</artifactId>
+            <version>1.2.61</version>
         </dependency>
 
         <dependency>
