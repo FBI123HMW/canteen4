@@ -208,6 +208,50 @@
             <artifactId>spring-boot-starter-aop</artifactId>
         </dependency>
 
+        <!--
+               LangChain4j 阿里云 DashScope Spring Boot Starter
+               提供阿里云通义千问等大语言模型的集成支持，
+               包含自动配置和 Spring Boot  starter 功能
+           -->
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-community-dashscope-spring-boot-starter</artifactId>
+            <version>1.7.1-beta14</version>
+        </dependency>
+
+        <!--
+            LangChain4j 核心库
+            提供 Java 应用集成大语言模型的核心 API 和功能，
+            包括链式调用、工具调用、记忆管理等基础能力
+        -->
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j</artifactId>
+            <version>1.7.1</version>
+        </dependency>
+
+        <!--
+            LangChain4j Spring Boot Starter
+            提供 LangChain4j 的 Spring Boot 自动配置支持，
+            简化在 Spring Boot 应用中的集成和使用
+        -->
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-spring-boot-starter</artifactId>
+            <version>1.1.0-beta7</version>
+        </dependency>
+
+        <!--
+            LangChain4j Reactor 集成模块
+            提供响应式编程支持，允许使用 Project Reactor,流式输出
+            进行异步非阻塞的大语言模型调用
+        -->
+        <dependency>
+            <groupId>dev.langchain4j</groupId>
+            <artifactId>langchain4j-reactor</artifactId>
+            <version>1.1.0-beta7</version>
+        </dependency>
+
     </dependencies>
 
     <build>
