@@ -101,7 +101,9 @@
     </div>
 
     <!-- 全局客服按钮 -->
-    <button class="customer-service-button" @click="toggleChatWindow">客服</button>
+    <button class="customer-service-button" @click="toggleChatWindow">
+      <el-icon :size="28">  <ChatDotRound />  </el-icon>
+    </button>
 
     <!-- 全局AI对话窗口 -->
     <div v-if="showChatWindow" class="ai-chat-wrapper">
@@ -119,7 +121,17 @@
               :class="['message', message.type]"
           >
             <div class="message-avatar">
-              <div v-if="message.type === 'user'" class="avatar user-avatar">👤</div>
+<!--              &lt;!&ndash; 用户头像 &ndash;&gt;-->
+<!--              <div v-if="message.type === 'user'" class="avatar user-avatar">👤</div>-->
+
+                <!-- 用户头像 -->
+                <img
+                    v-if="message.type === 'user'"
+                    :src="avatar"
+                    alt="用户头像"
+                    class="avatar user-avatar"
+                />
+              <!-- 客服头像 -->
               <div v-else class="avatar ai-avatar">🤖</div>
             </div>
             <div class="message-content-wrapper">
@@ -179,7 +191,7 @@ import {getUser} from "@/api/system/user"
 import useUserStore from "@/store/modules/user.js";
 import {ElMessageBox, ElMessage} from "element-plus";
 import {
-  Apple,
+  Apple, ChatDotRound,
   Collection,
   Dish,
   DishDot, Document,
@@ -405,24 +417,33 @@ onBeforeUnmount(() => {
   position: fixed;
   bottom: 20px;
   right: 20px;
-  background-color: #ff9800;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
   border: none;
-  /* 增大按钮尺寸 */
-  padding: 18px 32px;
-  font-size: 18px;
-  border-radius: 10px;
+  /* 圆形按钮设计 */
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
   cursor: pointer;
   z-index: 9998;
   /* 增加阴影和hover效果 */
-  box-shadow: 0 4px 12px rgba(255, 152, 0, 0.3);
+  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4);
   transition: all 0.3s ease;
+  /* 居中图标 */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
 }
 
 .customer-service-button:hover {
-  background-color: #fb8c00;
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(255, 152, 0, 0.4);
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.6);
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.customer-service-button:active {
+  transform: translateY(-2px) scale(1.02);
 }
 
 /* 调整AI对话窗口样式 - 横向大窗口、居中显示 */
