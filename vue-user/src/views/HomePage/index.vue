@@ -108,6 +108,13 @@
     <!-- 全局AI对话窗口 -->
     <div v-if="showChatWindow" class="ai-chat-wrapper">
       <div class="chat-container">
+        <!-- 关闭按钮 -->
+        <button class="chat-close-button" @click="toggleChatWindow" title="关闭对话">
+          <el-icon :size="20">
+            <Close />
+          </el-icon>
+        </button>
+
         <div class="chat-history" ref="chatHistory">
           <!-- 欢迎消息 -->
           <div v-if="messages.length === 0" class="welcome-message">
@@ -191,7 +198,7 @@ import {getUser} from "@/api/system/user"
 import useUserStore from "@/store/modules/user.js";
 import {ElMessageBox, ElMessage} from "element-plus";
 import {
-  Apple, ChatDotRound,
+  Apple, ChatDotRound, Close,
   Collection,
   Dish,
   DishDot, Document,
@@ -415,8 +422,8 @@ onBeforeUnmount(() => {
 /* 调整客服按钮样式 - 更大更醒目 */
 .customer-service-button {
   position: fixed;
-  bottom: 20px;
-  right: 20px;
+  bottom: 30px;
+  right: 30px;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
   border: none;
@@ -427,8 +434,8 @@ onBeforeUnmount(() => {
   cursor: pointer;
   z-index: 9998;
   /* 增加阴影和hover效果 */
-  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.4);
-  transition: all 0.3s ease;
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4), 0 0 0 4px rgba(102, 126, 234, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   /* 居中图标 */
   display: flex;
   align-items: center;
@@ -437,16 +444,16 @@ onBeforeUnmount(() => {
 }
 
 .customer-service-button:hover {
-  transform: translateY(-4px) scale(1.05);
-  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.6);
+  transform: translateY(-4px) scale(1.08);
+  box-shadow: 0 10px 30px rgba(102, 126, 234, 0.6), 0 0 0 6px rgba(102, 126, 234, 0.15);
   background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
 }
 
 .customer-service-button:active {
-  transform: translateY(-2px) scale(1.02);
+  transform: translateY(-2px) scale(1.04);
 }
 
-/* 调整AI对话窗口样式 - 横向大窗口、居中显示 */
+/* 调整AI对话窗口样式 - 现代化玻璃态设计 */
 .ai-chat-wrapper {
   position: fixed;
   /* 居中定位 */
@@ -458,65 +465,151 @@ onBeforeUnmount(() => {
   width: 90%;
   max-width: 1200px;
   height: 80vh;
+  /* 添加淡入动画 */
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -48%);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
 }
 
 .chat-container {
   display: flex;
   flex-direction: column;
   height: 100%;
-  background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+  /* 玻璃态背景效果 */
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
   font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
   sans-serif;
-  border-radius: 16px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  border-radius: 20px;
+  box-shadow:
+      0 20px 60px rgba(0, 0, 0, 0.15),
+      0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+  overflow: hidden;
+  position: relative;
 }
+/* 关闭按钮样式 */
+.chat-close-button {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #000000;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  color: #000000;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.chat-close-button:hover {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+  border-color: #000000;
+  color: white;
+  transform: rotate(90deg) scale(1.15);
+  box-shadow: 0 6px 20px rgba(255, 107, 107, 0.5), 0 0 0 3px rgba(0, 0, 0, 0.3);
+}
+
+.chat-close-button:active {
+  transform: rotate(90deg) scale(1.08);
+}
+
+
 
 .chat-history {
   flex: 1;
   overflow-y: auto;
-  padding: 30px;
-  border-radius: 16px 16px 0 0;
-  background-color: white;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-  margin-bottom: 0;
+  padding: 32px;
+  background: linear-gradient(180deg, #f8f9ff 0%, #ffffff 100%);
   scroll-behavior: smooth;
   /* 适配横向窗口的高度 */
-  max-height: calc(100% - 140px);
+  max-height: calc(100% - 160px);
+}
+
+/* 自定义滚动条 */
+.chat-history::-webkit-scrollbar {
+  width: 8px;
+}
+
+.chat-history::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.chat-history::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+  border-radius: 10px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+.chat-history::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #764ba2 0%, #667eea 100%);
+  background-clip: content-box;
 }
 
 .welcome-message {
   text-align: center;
-  padding: 60px 20px;
+  padding: 80px 20px;
   color: #495057;
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .welcome-icon {
-  font-size: 64px;
-  margin-bottom: 20px;
+  font-size: 72px;
+  margin-bottom: 24px;
+  animation: wave 2s ease-in-out infinite;
+  display: inline-block;
+}
+
+@keyframes wave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(-10deg); }
+  75% { transform: rotate(10deg); }
 }
 
 .welcome-message h3 {
   margin: 0 0 16px;
-  font-size: 26px;
-  font-weight: 600;
-}
-
-.welcome-message p {
-  margin: 0 0 30px;
-  font-size: 18px;
-  max-width: 800px;
-  margin-left: auto;
-  margin-right: auto;
-  line-height: 1.6;
+  font-size: 28px;
+  font-weight: 700;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 .message {
   display: flex;
-  margin-bottom: 24px;
-  animation: fadeIn 0.3s ease;
+  margin-bottom: 28px;
+  animation: messageSlideIn 0.3s ease-out;
 }
 
-@keyframes fadeIn {
+@keyframes messageSlideIn {
   from {
     opacity: 0;
     transform: translateY(10px);
@@ -533,6 +626,7 @@ onBeforeUnmount(() => {
 
 .message-avatar {
   margin: 0 16px;
+  flex-shrink: 0;
 }
 
 .avatar {
@@ -543,71 +637,89 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   font-size: 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.avatar:hover {
+  transform: scale(1.1);
 }
 
 .user-avatar {
-  background: linear-gradient(135deg, #3498db, #2980b9);
-  color: white;
+  object-fit: cover;
+  border: 3px solid #667eea;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
 }
 
 .ai-avatar {
-  background: linear-gradient(135deg, #9b59b6, #8e44ad);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
+  font-size: 24px;
+  box-shadow: 0 4px 12px rgba(118, 75, 162, 0.3);
 }
 
-/* 横向窗口下消息宽度调整（从70%提升到80%） */
+/* 横向窗口下消息宽度调整 */
 .message-content-wrapper {
-  max-width: 80%;
+  max-width: 75%;
 }
 
 .message-content {
-  padding: 16px 22px;
+  padding: 18px 24px;
   border-radius: 20px;
   position: relative;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
   font-size: 16px;
+  line-height: 1.6;
+  transition: all 0.2s ease;
+}
+
+.message-content:hover {
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
 }
 
 .message.user .message-content {
-  background: linear-gradient(135deg, #3498db, #2980b9);
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   color: white;
   border-bottom-right-radius: 6px;
+  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3);
 }
 
 .message.ai .message-content {
-  background: #f8f9fa;
-  color: #495057;
+  background: white;
+  color: #2d3748;
   border-bottom-left-radius: 6px;
-  border: 1px solid #eef0f5;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
 }
 
 .message-text {
-  line-height: 1.6;
+  line-height: 1.7;
   white-space: pre-wrap;
   word-wrap: break-word;
 }
 
 .message-time {
-  font-size: 14px;
-  color: #adb5bd;
+  font-size: 13px;
+  color: #a0aec0;
   margin-top: 8px;
   padding: 0 6px;
+  font-weight: 500;
 }
 
 .typing-indicator {
   display: flex;
   align-items: center;
-  margin-top: 8px;
+  margin-top: 12px;
+  gap: 6px;
 }
 
 .typing-dot {
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background-color: #adb5bd;
-  margin: 0 3px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
   animation: typing 1.4s infinite ease-in-out;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
 }
 
 .typing-dot:nth-child(1) {
@@ -620,9 +732,10 @@ onBeforeUnmount(() => {
 
 .chat-input-container {
   background: white;
-  border-radius: 0 0 16px 16px;
-  padding: 24px 30px;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+  border-radius: 0 0 20px 20px;
+  padding: 24px 32px;
+  box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.05);
+  border-top: 1px solid #e2e8f0;
 }
 
 .input-wrapper {
@@ -631,20 +744,26 @@ onBeforeUnmount(() => {
 }
 
 .custom-input :deep(.el-textarea__inner) {
-  border-radius: 14px;
-  border: 1px solid #eef0f5;
-  padding: 18px 20px;
+  border-radius: 16px;
+  border: 2px solid #e2e8f0;
+  padding: 18px 22px;
   font-size: 16px;
   resize: none;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
   transition: all 0.3s ease;
   /* 横向窗口下输入框宽度自适应 */
   width: 100%;
+  background: #f8f9ff;
 }
 
 .custom-input :deep(.el-textarea__inner:focus) {
-  border-color: #3498db;
-  box-shadow: 0 2px 12px rgba(52, 152, 219, 0.2);
+  border-color: #667eea;
+  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.2);
+  background: white;
+}
+
+.custom-input :deep(.el-textarea__inner::placeholder) {
+  color: #a0aec0;
 }
 
 .input-actions {
@@ -656,36 +775,49 @@ onBeforeUnmount(() => {
 
 .char-count {
   font-size: 14px;
-  color: #adb5bd;
+  color: #a0aec0;
+  font-weight: 500;
 }
 
 .send-button {
-  border-radius: 14px;
-  padding: 12px 32px;
+  border-radius: 16px;
+  padding: 12px 36px;
   font-size: 16px;
   font-weight: 600;
-  transition: all 0.3s ease;
-  box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3);
   border: none;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
 }
 
 .send-button:hover:not(.is-disabled) {
   transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(52, 152, 219, 0.4);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+  background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+.send-button:active:not(.is-disabled) {
+  transform: translateY(0);
+}
+
+.send-button.is-disabled {
+  background: #e2e8f0;
+  box-shadow: none;
+  cursor: not-allowed;
 }
 
 .send-button.loading {
-  background-color: #bdc3c7;
+  background: linear-gradient(135deg, #cbd5e0 0%, #a0aec0 100%);
   pointer-events: none;
 }
 
 .loading-spinner {
   width: 20px;
   height: 20px;
-  border: 2px solid transparent;
-  border-top: 2px solid white;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-top: 3px solid white;
   border-radius: 50%;
-  animation: spin 1s linear infinite;
+  animation: spin 0.8s linear infinite;
 }
 
 @keyframes typing {
@@ -695,7 +827,7 @@ onBeforeUnmount(() => {
     opacity: 0.5;
   }
   50% {
-    transform: scale(1);
+    transform: scale(1.2);
     opacity: 1;
   }
 }
@@ -709,4 +841,5 @@ onBeforeUnmount(() => {
   }
 }
 /* ======================== AI客服相关样式结束 ======================== */
+
 </style>
